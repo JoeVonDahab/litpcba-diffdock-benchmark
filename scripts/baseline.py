@@ -9,11 +9,14 @@ from metrics import all_metrics
 BENCH = Path("/home/joe/projects/drug_repurposing/jobs/benchmarking")
 EXP = Path("/home/joe/projects/drug_repurposing/multipose_experiment")
 
-# (column, higher_is_better) for each single-pose scorer on the DiffDock pathway
+# (column, higher_is_better) for each single-pose scorer on the DiffDock pathway.
+# NMDN ranks on pKd-Score, matching build_release_data.py and the published
+# Table II/III. NMDN-Score is the consensus *quality filter*, not the ranking
+# score; ranking on it gives different numbers from the ones in the paper.
 DIFFDOCK_SCORERS = {
     "DiffDock_conf": ("confidence_score", True),
     "GNINA_CNNaff": ("CNNaffinity_diffdock", True),
-    "NMDN": ("NMDN-Score_diffdock", True),
+    "NMDN": ("pKd-Score_diffdock", True),
 }
 
 
